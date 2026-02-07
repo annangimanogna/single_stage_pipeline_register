@@ -1,5 +1,5 @@
 # single_stage_pipeline_register
-# Single-Stage Pipeline Register (Valid/Ready Handshake)
+
 
 This repository contains a SystemVerilog implementation of a single-stage pipeline register that uses a standard valid/ready interface.  
 The design is fully synthesizable, supports backpressure correctly, and initializes to an empty state after reset.
@@ -24,10 +24,12 @@ You can simulate the design and inspect waveforms here:
 
 ##  Conceptual Doubts Explored
 
-### ❓ Why is a flag used along with a data register?
-A data register only holds bits and cannot indicate whether the stored value is meaningful or leftover from reset or previous cycles.  
-An additional flag is used to track whether valid data is currently present. This helps control handshake signaling and prevents incorrect transfers.
+### ❓ Why use a flag instead of only a register?
 
+In a single-stage pipeline register, the data register (`reg` or `logic`) is responsible for storing the actual bits being transferred.  
+However, the register alone cannot indicate whether the stored value is currently valid or just leftover data from reset or a previous cycle.
+
+To solve this, a separate **flag signal** (typically named `valid_flag`) is used.
 
 ### ❓ Is this module similar to a FIFO?
 It shares the idea of temporary storage and flow control, and can be viewed as equivalent to a FIFO with depth one.  
